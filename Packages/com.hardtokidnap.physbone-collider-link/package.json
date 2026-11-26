@@ -1,0 +1,11 @@
+{
+  "name": "com.hardtokidnap.physbone-collider-link",
+  "displayName": "PhysBone Collider Link",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "Link existing PhysBones and colliders between a prefab and its avatar at build time.",
+  "vpmDependencies": {
+    "nadena.dev.ndmf": ">=1.15.1 <2.0.0",
+    "com.vrchat.avatars": ">=3.7.0 <4.0.0"
+  }
+}

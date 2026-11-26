@@ -1,0 +1,11 @@
+{
+  "name": "AvatarTools.ColliderLinks",
+  "references": ["VRC.SDKBase", "VRC.SDK3A"],
+  "versionDefines": [
+    {
+      "name": "com.hardtokidnap.physbone-collider-link",
+      "expression": "0.1.0",
+      "define": "PHYSBONE_COLLIDER_LINK_PACKAGE"
+    }
+  ]
+}

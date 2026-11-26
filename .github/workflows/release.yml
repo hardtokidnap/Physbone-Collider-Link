@@ -1,0 +1,58 @@
+name: Publish VPM release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+concurrency:
+  group: publish-vpm
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build release and listing
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=com.hardtokidnap.physbone-collider-link
+          dir="Packages/$id"
+          tag="$GITHUB_REF_NAME"
+          version=$(jq -er '.version' "$dir/package.json")
+          [[ "$tag" == "v$version" && "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          jq -e --arg id "$id" '.name == $id and (.vpmDependencies | has("nadena.dev.ndmf") and has("com.vrchat.avatars"))' "$dir/package.json"
+          file="$id-$version.zip"
+          git archive --format=zip -o "$file" "HEAD:$dir"
+          url="https://github.com/$GITHUB_REPOSITORY/releases"
+          listing="$url/latest/download/index.json"
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.draft == false and .prerelease == false)][0].tag_name // empty')
+          if [[ -n "$latest" ]]; then
+            gh release download "$latest" -p index.json
+          else
+            jq -n --arg id "$id.listing" --arg url "$listing" '{name:"PhysBone Collider Link", id:$id, url:$url, author:"hardtokidnap", packages:{}}' > index.json
+          fi
+          sha=$(sha256sum "$file" | cut -d' ' -f1)
+          jq -e --slurpfile m "$dir/package.json" --arg id "$id" --arg v "$version" --arg sha "$sha" --arg url "$url/download/$tag/$file" '
+            if .packages[$id].versions[$v] then error("version already released") else
+            .packages[$id].versions[$v] = ($m[0] + {url:$url, zipSHA256:$sha}) end' index.json > next.json
+          mv next.json index.json
+          gh release create "$tag" "$file" index.json "$dir/package.json" --verify-tag --title "$tag" --generate-notes --latest
+  vpmm:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Submit the published listing to VPMM
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG/index.json" -o index.json
+          job=$(curl --fail-with-body --silent --show-error \
+            -H 'Content-Type: application/json' --data-binary @index.json https://vpmm.dev/upload |
+            jq -er '.id | strings | select(length > 0) | @uri')
+          echo "VPMM import queued. [Check job status](https://vpmm.dev/api/queue/$job)" >> "$GITHUB_STEP_SUMMARY"

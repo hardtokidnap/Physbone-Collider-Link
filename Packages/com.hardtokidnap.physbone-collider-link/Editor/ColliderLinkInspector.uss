@@ -1,0 +1,8 @@
+.collider-links .unity-collection-view__item:hover {
+    background-color: transparent;
+}
+
+.collider-links .unity-collection-view__item--alternative-background,
+.collider-links .unity-collection-view__item--alternative-background:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
