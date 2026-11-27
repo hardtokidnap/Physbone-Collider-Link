@@ -8,7 +8,7 @@ Connect an outfit’s PhysBones to colliders already on a VRChat avatar, or use 
 
 Add the repository to ALCOM or VRChat Creator Companion (VCC) and install **PhysBone Collider Link** in your avatar project. Your package manager installs NDMF automatically. If it cannot find NDMF, [add the NDMF repository to VCC or ALCOM](https://vpmm.dev/add?url=https%3A%2F%2Fvpm.nadena.dev%2Fvpm.json) and retry. For manual setup, paste `https://vpm.nadena.dev/vpm.json` into **Add Repository**.
 
-[![Add repository to VCC or ALCOM](https://img.shields.io/badge/Add%20repository-VCC%20%2F%20ALCOM-176B78?style=for-the-badge)](https://vpmm.dev/add?url=https%3A%2F%2Fgithub.com%2Fhardtokidnap%2FPhysbone-Collider-Link%2Freleases%2Flatest%2Fdownload%2Findex.json)
+[![Add repository to VCC or ALCOM](https://flat.badgen.net/badge/Add%20repository/VCC%20%26%20ALCOM/176B78)](https://vpmm.dev/add?url=https%3A%2F%2Fgithub.com%2Fhardtokidnap%2FPhysbone-Collider-Link%2Freleases%2Flatest%2Fdownload%2Findex.json)
 
 For manual setup, copy this listing URL.
 
