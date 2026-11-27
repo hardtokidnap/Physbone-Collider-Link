@@ -26,6 +26,8 @@ jobs:
           jq -e --arg id "$id" '.name == $id and (.vpmDependencies | has("nadena.dev.ndmf") and has("com.vrchat.avatars"))' "$dir/package.json"
           file="$id-$version.zip"
           git archive --format=zip -o "$file" "HEAD:$dir"
+          unitypackage="$id-$version.unitypackage"
+          bash .github/scripts/build-unitypackage.sh "$file" "$unitypackage"
           url="https://github.com/$GITHUB_REPOSITORY/releases"
           listing="$url/latest/download/index.json"
           latest=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.draft == false and .prerelease == false)][0].tag_name // empty')
@@ -39,7 +41,7 @@ jobs:
             if .packages[$id].versions[$v] then error("version already released") else
             .packages[$id].versions[$v] = ($m[0] + {url:$url, zipSHA256:$sha}) end' index.json > next.json
           mv next.json index.json
-          gh release create "$tag" "$file" index.json "$dir/package.json" --verify-tag --title "$tag" --generate-notes --latest
+          gh release create "$tag" "$file" "$unitypackage" index.json "$dir/package.json" --verify-tag --title "$tag" --generate-notes --latest
   vpmm:
     needs: publish
     runs-on: ubuntu-latest
