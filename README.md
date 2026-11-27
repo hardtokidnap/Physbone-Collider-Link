@@ -18,7 +18,7 @@ https://github.com/hardtokidnap/Physbone-Collider-Link/releases/latest/download/
 
 ### Bundling the tool with an outfit
 
-Download the `.unitypackage` from [GitHub Releases](https://github.com/hardtokidnap/Physbone-Collider-Link/releases/latest) to distribute it with your outfit. Buyers using this version need NDMF installed in their VRChat Avatars project before importing it. If they already installed PhysBone Collider Link through VCC or ALCOM, they can skip the `.unitypackage`.
+Download [PhysBoneColliderLink.unitypackage](https://github.com/hardtokidnap/Physbone-Collider-Link/releases/latest/download/PhysBoneColliderLink.unitypackage) to distribute it with your outfit. Buyers using this version need NDMF installed in their VRChat Avatars project before importing it. If they already installed PhysBone Collider Link through VCC or ALCOM, they can skip the `.unitypackage`.
 
 ## Set up your prefab
 

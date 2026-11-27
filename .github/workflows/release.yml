@@ -26,7 +26,7 @@ jobs:
           jq -e --arg id "$id" '.name == $id and (.vpmDependencies | has("nadena.dev.ndmf") and has("com.vrchat.avatars"))' "$dir/package.json"
           file="$id-$version.zip"
           git archive --format=zip -o "$file" "HEAD:$dir"
-          unitypackage="$id-$version.unitypackage"
+          unitypackage="PhysBoneColliderLink.unitypackage"
           bash .github/scripts/build-unitypackage.sh "$file" "$unitypackage"
           url="https://github.com/$GITHUB_REPOSITORY/releases"
           listing="$url/latest/download/index.json"
