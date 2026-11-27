@@ -2,10 +2,12 @@
   "name": "com.hardtokidnap.physbone-collider-link",
   "displayName": "PhysBone Collider Link",
   "version": "0.1.0",
+  "license": "LicenseRef-MIT-Commons-Clause-1.0",
   "unity": "2022.3",
   "description": "Link existing PhysBones and colliders between a prefab and its avatar at build time.",
   "author": {
     "name": "Hardtokidnap",
+    "email": "hardtokidnap@pm.me",
     "url": "https://github.com/hardtokidnap"
   },
   "vpmDependencies": {
